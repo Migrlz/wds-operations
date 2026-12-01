@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.png -text
+*.svg text eol=lf
+# Preserve applied migration checksums and the imported geographic source bytes.
+backend/migrations/*.sql -text whitespace=cr-at-eol
+*.geojson -text whitespace=cr-at-eol

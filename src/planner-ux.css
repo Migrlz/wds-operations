@@ -1,0 +1,680 @@
+/* Ticket 1.4 — presentation only. Business selectors/reducer stay shared. */
+.planner-page [hidden] {
+  display: none !important;
+}
+.planner-page .planner-grid {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  grid-template-areas: "jobs map" "jobs details";
+  gap: 22px;
+  align-items: start;
+}
+.planner-page .planner-candidates {
+  grid-area: jobs;
+  max-height: none;
+  overflow: visible;
+}
+.planner-page .planner-centre {
+  grid-area: map;
+  min-width: 0;
+  gap: 18px;
+}
+.planner-page .planner-details {
+  grid-area: details;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(240px, 0.8fr);
+  gap: 20px;
+  align-items: start;
+}
+.planner-page .planner-details > .route-details {
+  grid-column: 1;
+}
+.planner-page .planner-details > .load-summary {
+  grid-column: 2;
+}
+.planner-page .planner-details > .driver-workload-details,
+.planner-page .planner-details > .selection-hint {
+  grid-column: 1 / -1;
+}
+.planner-page .planner-grid[data-jobs-open="false"] {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "map" "details";
+}
+.planner-page .planner-grid[data-details-open="false"] {
+  grid-template-areas: "jobs map";
+}
+.planner-page .planner-grid[data-jobs-open="false"][data-details-open="false"] {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "map";
+}
+.planner-page .planner-centre .interactive-map {
+  height: 560px;
+}
+.planner-page .planner-candidates .panel-heading,
+.planner-page .route-details > .panel-heading {
+  padding: 18px;
+  gap: 12px;
+}
+.planner-page .planner-candidates h2,
+.planner-page .route-details h2,
+.planner-page .map-panel h2 {
+  font-size: 18px;
+}
+.planner-page h2[tabindex],
+.planner-page h3[tabindex],
+.planner-page .planner-centre {
+  scroll-margin-top: 85px;
+  outline-offset: 5px;
+}
+.planner-page .planner-toolbar {
+  padding: 16px 18px;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.planner-page .planner-toolbar label {
+  font-size: 13px;
+}
+.planner-page .planner-toolbar input,
+.planner-page .planner-toolbar select {
+  font-size: 14px;
+  min-height: 42px;
+}
+.planner-page .planner-toolbar .gold-button {
+  min-height: 42px;
+  font-size: 13px;
+}
+.planner-page .route-status {
+  font-size: 13px;
+}
+.planner-page .planner-route-glance {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px 32px;
+  padding: 18px 20px;
+  background: #101c24;
+  border: 1px solid #30414d;
+  border-radius: 8px;
+}
+.planner-page .planner-route-glance > div:first-child {
+  flex: 1;
+  min-width: 170px;
+}
+.planner-page .glance-label {
+  display: block;
+  color: #91a7b7;
+  font-size: 11px;
+  margin-bottom: 6px;
+}
+.planner-page .planner-route-glance strong {
+  color: #f0dfbf;
+  font-size: 15px;
+  font-weight: 600;
+}
+.planner-page .planner-route-glance > div:first-child strong {
+  font-size: 18px;
+}
+.planner-page .planner-route-glance .gold-button {
+  font-size: 13px;
+  min-height: 40px;
+}
+.planner-page .dispatch-explanation {
+  font-size: 12px;
+  line-height: 1.7;
+  color: #a7bbc9;
+  padding: 10px 2px 4px;
+}
+.planner-page .planner-view-controls {
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  padding: 12px 0;
+  margin-bottom: 8px;
+  background: #090e12f7;
+}
+.planner-page .planner-view-controls button {
+  min-height: 38px;
+  font-size: 12px;
+  padding: 9px 13px;
+}
+.planner-page .planner-view-controls button[aria-expanded="true"] {
+  border-color: #9d7f485c;
+  color: #eac78c;
+}
+.planner-page .postcode-search {
+  padding: 17px;
+}
+.planner-page .postcode-search label {
+  font-size: 13px;
+  gap: 9px;
+}
+.planner-page .postcode-search input {
+  min-height: 42px;
+  font-size: 14px;
+}
+.planner-page .postcode-options {
+  gap: 7px;
+  margin-top: 12px;
+}
+.planner-page .postcode-options button {
+  font-size: 12px;
+  padding: 7px 10px;
+  min-height: 34px;
+}
+.planner-page .postcode-chips {
+  padding: 0 17px 12px;
+  gap: 8px;
+}
+.planner-page .postcode-chips button {
+  font-size: 13px;
+  min-height: 35px;
+  padding: 7px 12px;
+}
+.planner-page .planner-help {
+  margin: 0 17px 12px;
+  color: #9bb1c1;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.planner-page .planner-help summary {
+  cursor: pointer;
+}
+.planner-page .planner-help .selection-hint {
+  padding: 10px 0 0;
+}
+.planner-page .selection-hint {
+  font-size: 12px;
+  line-height: 1.7;
+  padding: 12px 17px;
+}
+.planner-page .planner-quick {
+  padding: 0 17px 12px;
+  gap: 6px;
+}
+.planner-page .planner-quick button {
+  padding: 8px 10px;
+  font-size: 12px;
+  min-height: 36px;
+}
+.planner-page .assignment-mode {
+  margin: 0 17px 16px;
+  gap: 17px;
+  padding: 12px;
+}
+.planner-page .assignment-mode legend {
+  font-size: 12px;
+}
+.planner-page .assignment-mode label {
+  font-size: 13px;
+  gap: 6px;
+}
+.planner-page .cancelled-toggle {
+  padding: 12px;
+  margin: 0 17px 6px;
+  border: 1px solid #34454f;
+  border-radius: 5px;
+  background: #19232c;
+  font-size: 13px;
+  gap: 9px;
+}
+.planner-page .cancelled-toggle input,
+.planner-page .assignment-mode input,
+.planner-page .job-check input {
+  width: 18px;
+  height: 18px;
+}
+.planner-page .postcode-group {
+  margin: 0 12px 16px;
+}
+.planner-page .postcode-group summary {
+  padding: 13px;
+}
+.planner-page .postcode-group summary strong {
+  font-size: 16px;
+}
+.planner-page .postcode-group summary span {
+  font-size: 12px;
+  margin-top: 4px;
+  line-height: 1.6;
+}
+.planner-page .postcode-group summary small {
+  font-size: 13px;
+  margin-top: 5px;
+  color: #efca84;
+}
+.planner-page .bulk-actions {
+  padding: 12px;
+  gap: 8px;
+}
+.planner-page .bulk-actions .bulk-primary {
+  flex-basis: 100%;
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid #e0b565;
+  background: linear-gradient(110deg, #e9be6b, #ce9e4d);
+  color: #17140e;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 11px 12px;
+}
+.planner-page .bulk-actions .bulk-primary:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+.planner-page .bulk-actions .small-button {
+  font-size: 12px;
+  min-height: 36px;
+  padding: 8px 10px;
+  flex-grow: 1;
+}
+.planner-page .planner-job {
+  padding: 15px 12px;
+  gap: 11px;
+}
+.planner-page .job-check {
+  gap: 10px;
+  align-items: flex-start;
+}
+.planner-page .job-check strong {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.planner-page .job-check small {
+  font-size: 12px;
+  line-height: 1.7;
+  margin-top: 4px;
+}
+.planner-page .planner-job > .status {
+  font-size: 12px;
+}
+.planner-page .planner-job > .small-button {
+  font-size: 12px;
+  min-height: 34px;
+}
+.planner-page .assignment-note {
+  font-size: 12px;
+}
+.planner-page .assignment-note button {
+  font-size: 12px;
+  min-height: 36px;
+}
+.planner-page .off-route-controls {
+  gap: 10px;
+}
+.planner-page .off-route-controls select {
+  min-height: 40px;
+  font-size: 13px;
+}
+.planner-page .off-route-controls button {
+  min-height: 38px;
+  font-size: 13px;
+}
+.planner-page .planner-empty {
+  font-size: 14px;
+  line-height: 1.8;
+  padding: 18px;
+}
+.planner-page .postcode-empty {
+  padding: 16px 13px;
+  color: #adc1d0;
+  line-height: 1.7;
+}
+.planner-page .postcode-empty strong {
+  font-size: 14px;
+  color: #ead3a8;
+  display: block;
+}
+.planner-page .postcode-empty p {
+  font-size: 12px;
+  margin-top: 7px;
+}
+.planner-page .postcode-empty button {
+  margin-top: 12px;
+  font-size: 12px;
+  min-height: 38px;
+}
+.planner-page .planner-centre .map-scope,
+.planner-page .planner-centre .map-help {
+  font-size: 12px;
+  line-height: 1.7;
+}
+.planner-page .map-layers {
+  font-size: 13px;
+}
+.planner-page .map-layers summary {
+  padding: 13px 18px;
+}
+.planner-page .map-layers small {
+  font-size: 12px;
+}
+.planner-page .district-controls label,
+.planner-page .district-controls button {
+  font-size: 13px;
+}
+.planner-page .selected-district {
+  max-height: none;
+  overflow: visible;
+}
+.planner-page .route-timeline > summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 16px 18px;
+}
+.planner-page .route-timeline > summary::before {
+  content: "+";
+  color: #e5bb70;
+  font-size: 20px;
+}
+.planner-page .route-timeline[open] > summary::before {
+  content: "−";
+}
+.planner-page .route-timeline > summary h2 {
+  flex: 1;
+  font-size: 16px;
+}
+.planner-page .route-timeline > summary span {
+  font-size: 12px;
+}
+.planner-page .route-timeline ol {
+  overflow: visible;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.planner-page .route-timeline strong {
+  font-size: 14px;
+}
+.planner-page .route-timeline small {
+  font-size: 12px;
+}
+.planner-page .route-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  padding: 18px;
+}
+.planner-page .route-fields > label:first-child {
+  grid-column: 1 / -1;
+}
+.planner-page .route-fields label {
+  font-size: 13px;
+  gap: 8px;
+}
+.planner-page .route-fields input,
+.planner-page .route-fields select {
+  font-size: 14px;
+  min-height: 42px;
+}
+.planner-page .ordered-stops-title {
+  margin: 8px 18px 0;
+  padding-top: 18px;
+  border-top: 1px solid #35444e;
+  font-size: 18px;
+  font-weight: 600;
+  color: #ead5ac;
+}
+.planner-page .ordered-stops-title span {
+  font-size: 13px;
+  margin-left: 8px;
+  color: #adbfcb;
+}
+.planner-page .ordered-stops {
+  max-height: none;
+  overflow: visible;
+  padding: 0 16px 16px;
+}
+.planner-page .ordered-stops li {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 12px;
+  padding: 17px 12px;
+  margin-bottom: 10px;
+  background: #101d26;
+  border: 1px solid #344752;
+  border-radius: 7px;
+}
+.planner-page .ordered-stops .stop-number {
+  height: 30px;
+  width: 30px;
+  font-size: 14px;
+}
+.planner-page .ordered-stops strong {
+  font-size: 16px;
+  font-weight: 600;
+}
+.planner-page .ordered-stops small {
+  font-size: 12px;
+  line-height: 1.6;
+}
+.planner-page .stop-actions {
+  grid-column: 1 / -1;
+  gap: 8px;
+}
+.planner-page .stop-actions > button {
+  font-size: 12px;
+  min-height: 36px;
+  padding: 8px 11px;
+}
+.planner-page .stop-actions > button[aria-label] {
+  min-width: 38px;
+  font-size: 16px;
+  padding: 6px;
+}
+.planner-page .stop-actions .text-button {
+  font-size: 12px;
+}
+.planner-page .route-stops-empty {
+  padding: 0 18px 22px;
+  color: #a7bdcc;
+  font-size: 14px;
+  line-height: 1.8;
+}
+.planner-page .off-route-list {
+  padding: 18px;
+  margin-top: 6px;
+  border-top: 2px solid #536a78;
+  background: #111a21;
+}
+.planner-page .off-route-list h3 {
+  font-size: 15px;
+  color: #b4cddd;
+}
+.planner-page .off-route-list strong {
+  font-size: 14px;
+}
+.planner-page .off-route-list small {
+  font-size: 12px;
+}
+.planner-page .off-route-list button {
+  min-height: 36px;
+  font-size: 12px;
+}
+.planner-page .load-summary {
+  border-top: 3px solid #bd9453;
+}
+.planner-page .load-summary .panel-heading h2 {
+  font-size: 17px;
+}
+.planner-page .load-summary dl {
+  padding: 9px 18px;
+}
+.planner-page .load-summary dl > div {
+  font-size: 13px;
+  line-height: 1.6;
+  padding: 12px 0;
+}
+.planner-page .load-summary .panel-note {
+  font-size: 12px;
+  line-height: 1.7;
+  padding: 16px 18px;
+}
+.planner-page .driver-workload-details {
+  border: 1px solid #34444e;
+  border-radius: 7px;
+  background: #101a22;
+  overflow: hidden;
+}
+.planner-page .driver-workload-details > summary {
+  padding: 17px 18px;
+  font-size: 14px;
+  color: #b8cbd8;
+  cursor: pointer;
+}
+.planner-page .driver-workload-details .load-summary {
+  border: 0;
+  border-radius: 0;
+}
+@media (min-width: 1760px) {
+  .planner-page .planner-grid {
+    grid-template-columns: 300px minmax(0, 1fr) 340px;
+    grid-template-areas: "jobs map details";
+  }
+  .planner-page .planner-details {
+    display: flex;
+    flex-direction: column;
+  }
+  .planner-page .planner-details > * {
+    width: 100%;
+  }
+  .planner-page .planner-grid[data-jobs-open="false"] {
+    grid-template-columns: minmax(0, 1fr) 340px;
+    grid-template-areas: "map details";
+  }
+  .planner-page .planner-grid[data-details-open="false"] {
+    grid-template-columns: 300px minmax(0, 1fr);
+    grid-template-areas: "jobs map";
+  }
+  .planner-page
+    .planner-grid[data-jobs-open="false"][data-details-open="false"] {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "map";
+  }
+}
+@media (max-width: 1150px) {
+  .planner-page .planner-grid {
+    grid-template-columns: 280px minmax(0, 1fr);
+  }
+  .planner-page .planner-details {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .planner-page .planner-details > .route-details,
+  .planner-page .planner-details > .load-summary {
+    grid-column: 1;
+  }
+}
+@media (max-width: 900px) {
+  .planner-page .planner-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "map" "jobs" "details";
+    gap: 20px;
+  }
+  .planner-page .planner-grid[data-details-open="false"] {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "map" "jobs";
+  }
+  .planner-page .planner-grid[data-jobs-open="false"] {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "map" "details";
+  }
+  .planner-page
+    .planner-grid[data-jobs-open="false"][data-details-open="false"] {
+    grid-template-areas: "map";
+  }
+  .planner-page .planner-centre .interactive-map {
+    height: 450px;
+  }
+  .planner-page .planner-details {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(240px, 0.8fr);
+  }
+  .planner-page .planner-details > .load-summary {
+    grid-column: 2;
+  }
+  .planner-page .postcode-options {
+    max-width: 100%;
+  }
+}
+@media (max-width: 600px) {
+  .planner-page .planner-route-glance {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    padding: 17px;
+  }
+  .planner-page .planner-route-glance > div:first-child {
+    grid-column: 1/-1;
+    min-width: 0;
+  }
+  .planner-page .planner-route-glance .gold-button {
+    grid-column: 1/-1;
+  }
+  .planner-page .planner-view-controls {
+    gap: 7px;
+  }
+  .planner-page .planner-view-controls button {
+    flex: 1;
+    min-height: 40px;
+    padding: 9px;
+    font-size: 12px;
+  }
+  .planner-page .planner-centre .interactive-map {
+    height: 400px;
+  }
+  .planner-page .planner-details {
+    display: flex;
+    flex-direction: column;
+  }
+  .planner-page .planner-details > * {
+    width: 100%;
+  }
+  .planner-page .route-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .planner-page .route-fields > label:first-child {
+    grid-column: 1;
+  }
+  .planner-page .planner-toolbar label {
+    font-size: 13px;
+  }
+  .planner-page .planner-toolbar input,
+  .planner-page .planner-toolbar select {
+    max-width: 65%;
+    font-size: 13px;
+  }
+  .planner-page .route-timeline > summary {
+    flex-wrap: wrap;
+  }
+  .planner-page .route-timeline > summary span {
+    width: 100%;
+    margin-left: 25px;
+  }
+}
+
+.planner-page .planner-details > .planner-route-glance {
+  grid-column: 1 / -1;
+}
+.planner-page .planner-view-controls .dispatch-explanation {
+  margin-left: auto;
+  align-self: center;
+  padding: 0;
+  max-width: 360px;
+  font-size: 12px;
+}
+@media (max-width: 900px) {
+  .planner-page .planner-view-controls button[aria-expanded] {
+    display: none;
+  }
+  .planner-page .planner-view-controls .dispatch-explanation {
+    flex-basis: 100%;
+    max-width: none;
+    margin: 0;
+    font-size: 11px;
+  }
+  .planner-page h2[tabindex],
+  .planner-page h3[tabindex],
+  .planner-page .planner-centre {
+    scroll-margin-top: 115px;
+  }
+}

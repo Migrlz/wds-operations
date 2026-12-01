@@ -1,0 +1,65 @@
+# Dependencies and generated frontend output
+node_modules/
+dist/
+coverage/
+.vite/
+*.tsbuildinfo
+*.local
+
+# Local configuration and credentials; keep sanitized examples
+.env
+.env.*
+!.env.example
+pgpass.conf
+.pgpass
+.pg_service.conf
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local database state, backups and dumps (versioned migration SQL stays included)
+/backups/
+/dumps/
+/pgdata/
+/backend/pgdata/
+*.dump
+*.pgdump
+*.backup
+*.bak
+*.sql.gz
+*.sql.zip
+*_dump.sql
+dump*.sql
+*.sqlite
+*.sqlite3
+*.db
+
+# Go build/test output
+/backend/bin/
+/backend/coverage.out
+/backend/coverage.html
+/backend/*.test
+/backend/api.exe
+/backend/api
+/backend/migrate.exe
+/backend/seed.exe
+
+# Local logs, editor and OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vs/
+.idea/
+
+# Local design references and retired static map: rights/provenance review pending
+/assets/mockups/
+/assets/maps/london-postcodes.gif
+
+/backend/*.exe
+*.tmp
+.qa/
+test-results/
+playwright-report/

@@ -1,0 +1,216 @@
+.job-entry {
+  width: min(740px, calc(100vw - 28px));
+  max-height: calc(100dvh - 36px);
+  overflow-y: auto;
+}
+.job-entry .form-grid {
+  gap: 13px;
+}
+.job-entry label {
+  min-width: 0;
+}
+.job-entry input,
+.job-entry select,
+.job-entry textarea {
+  width: 100%;
+  font: inherit;
+}
+.job-entry textarea {
+  resize: vertical;
+  background: #141d23;
+  border: 1px solid #34424b;
+  border-radius: 5px;
+  padding: 9px;
+  color: #edf1f3;
+}
+.products-load,
+.advanced-job {
+  border: 1px solid #3c4142;
+  border-radius: 6px;
+  padding: 12px;
+  margin-top: 14px;
+}
+.products-load > summary,
+.advanced-job > summary,
+.legacy-load > summary {
+  cursor: pointer;
+  color: #e7bf78;
+  font-weight: 600;
+}
+.products-load > .panel-note {
+  padding: 10px 0;
+}
+.product-line {
+  border: 1px solid #5a503d;
+  border-radius: 6px;
+  padding: 14px;
+  margin: 16px 0;
+}
+.product-line legend {
+  color: #e3bd77;
+  padding: 0 6px;
+}
+.product-line > .form-grid {
+  margin: 5px 0 12px;
+}
+.product-line .weight-verification {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  align-self: end;
+  line-height: 1.5;
+}
+.product-line .weight-verification input {
+  width: 18px;
+  flex-shrink: 0;
+}
+.product-specification {
+  font-size: 12px;
+  color: #c5bca8;
+  line-height: 1.6;
+  margin: 10px 0;
+}
+.legacy-load {
+  margin-top: 14px;
+  font-size: 12px;
+}
+.legacy-load p {
+  color: #aab4ba;
+  line-height: 1.5;
+  margin: 10px 0;
+}
+.advanced-job label {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+.job-entry .dialog-actions {
+  position: sticky;
+  bottom: -1px;
+  background: #111a20;
+  padding: 12px 0 2px;
+  margin-top: 12px;
+  border-top: 1px solid #303a42;
+  z-index: 1;
+}
+.job-entry .error {
+  margin-top: 12px;
+}
+.job-entry > .dialog-heading {
+  margin-bottom: 14px;
+}
+@media (max-width: 600px) {
+  .job-entry {
+    padding: 16px;
+    max-height: calc(100dvh - 20px);
+    width: calc(100vw - 18px);
+  }
+  .job-entry .form-grid {
+    grid-template-columns: 1fr;
+  }
+  .job-entry .form-grid .full {
+    grid-column: auto;
+  }
+  .product-line {
+    padding: 10px;
+  }
+  .job-entry .dialog-actions {
+    gap: 10px;
+  }
+  .job-entry .dialog-actions button {
+    min-height: 42px;
+  }
+}
+.loading-manifest {
+  width: min(1280px, calc(100vw - 24px));
+  max-height: calc(100dvh - 30px);
+  overflow-y: auto;
+}
+.loading-manifest > .panel-note {
+  padding: 12px 0;
+}
+.manifest-table-scroll {
+  overflow-x: auto;
+  margin-top: 14px;
+}
+.loading-manifest table {
+  width: 100%;
+  min-width: 650px;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+.loading-manifest th,
+.loading-manifest td {
+  padding: 12px 10px;
+  border-bottom: 1px solid #34414b;
+  text-align: left;
+  vertical-align: top;
+}
+.loading-manifest th {
+  color: #ddbc7b;
+  background: #19232b;
+}
+.loading-manifest small {
+  display: block;
+  margin-top: 6px;
+  color: #aebbc4;
+  line-height: 1.5;
+}
+.loading-manifest .load-summary {
+  margin-top: 18px;
+}
+.manifest-warning {
+  color: #efc67a;
+  padding-top: 10px;
+}
+.cargo-details {
+  font-size: 12px;
+  max-width: 300px;
+  white-space: normal;
+}
+.cargo-details ul {
+  padding-left: 18px;
+  margin: 8px 0;
+}
+.cargo-details li {
+  margin: 8px 0;
+}
+.cargo-details small {
+  display: block;
+  color: #a8b4bd;
+  line-height: 1.5;
+  margin-top: 4px;
+}
+.job-product-details > summary {
+  cursor: pointer;
+  font-size: 11px;
+  color: #e4c080;
+  margin-top: 6px;
+}
+.job-product-details {
+  white-space: normal;
+}
+.cargo-details p {
+  line-height: 1.5;
+  margin: 6px 0;
+}
+.loading-manifest .dialog-heading {
+  gap: 15px;
+}
+@media (max-width: 600px) {
+  .loading-manifest {
+    padding: 14px;
+    width: calc(100vw - 16px);
+  }
+  .loading-manifest .dialog-heading h2 {
+    font-size: 17px;
+  }
+  .loading-manifest .dialog-heading button {
+    flex-shrink: 0;
+  }
+}
+
+.loading-manifest table { table-layout: fixed; }
+.loading-manifest th, .loading-manifest td { white-space: normal; overflow-wrap: anywhere; }
+.loading-manifest th:nth-child(3), .loading-manifest th:nth-child(4) { width: 23%; }
+

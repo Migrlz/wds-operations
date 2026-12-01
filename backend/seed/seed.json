@@ -1,0 +1,666 @@
+{
+  "jobs": [
+    {
+      "id": "demo-harbour",
+      "date": "LONDON_TODAY",
+      "customer": {
+        "id": "canal",
+        "name": "Canal Works"
+      },
+      "address": "Harbour Kitchen, 16 Sample Street, Islington",
+      "postcode": "N1 2AB",
+      "type": "Delivery",
+      "driverId": "",
+      "status": "Assigned",
+      "charge": 42.5,
+      "notes": "Additional afternoon delivery. Sample order only."
+    },
+    {
+      "id": "request-job-demo-canal",
+      "requestId": "demo-canal",
+      "date": "LONDON_TODAY",
+      "customer": {
+        "id": "alder",
+        "name": "Alder Brewery"
+      },
+      "address": "Canal Taproom, 8 Demo Mews, Paddington",
+      "postcode": "W2 1AB",
+      "type": "Collection",
+      "items": [],
+      "collectionDescription": "8 empty 30L kegs beside the rear service entrance.",
+      "driverId": "",
+      "status": "Assigned"
+    },
+    {
+      "id": "request-job-demo-lantern",
+      "requestId": "demo-lantern",
+      "date": "LONDON_TODAY",
+      "customer": {
+        "id": "alder",
+        "name": "Alder Brewery"
+      },
+      "address": "The Lantern House, 12 Example Lane, Shoreditch",
+      "postcode": "E1 6AN",
+      "type": "Delivery",
+      "items": [
+        {
+          "id": "amber",
+          "productId": "alder-amber",
+          "description": "Amber Ale — Cases of 24 cans",
+          "quantity": 6,
+          "unit": "cases",
+          "packaging": {
+            "format": "Cans",
+            "size": "24 × 330ml",
+            "verification": "Unverified"
+          },
+          "optionId": "amber-case",
+          "packagingLabel": "Cases of 24 cans"
+        },
+        {
+          "id": "pale",
+          "productId": "alder-pale-packaged",
+          "description": "Pale Ale — kegs · Keg · size unspecified (unverified)",
+          "quantity": 4,
+          "unit": "kegs",
+          "packaging": {
+            "format": "Keg",
+            "verification": "Unverified"
+          },
+          "optionId": "alder-pale-keg",
+          "packagingLabel": "kegs · Keg · size unspecified (unverified)"
+        }
+      ],
+      "notes": "Use the side entrance. Ask for the duty manager after 10 AM.",
+      "driverId": "",
+      "status": "Assigned"
+    },
+    {
+      "id": "job-0",
+      "date": "LONDON_TODAY",
+      "customer": {
+        "id": "c0",
+        "name": "Alder Brewery"
+      },
+      "address": "14 Example Lane, Shoreditch",
+      "postcode": "E1 6AN",
+      "type": "Delivery",
+      "quantity": 24,
+      "load": "Cases",
+      "driverId": "",
+      "charge": 85,
+      "status": "Assigned"
+    },
+    {
+      "id": "job-1",
+      "date": "LONDON_TODAY",
+      "customer": {
+        "id": "c1",
+        "name": "Canal Works"
+      },
+      "address": "8 Demo Street, Soho",
+      "postcode": "W1F 0AA",
+      "type": "Collection",
+      "quantity": 12,
+      "load": "Kegs",
+      "driverId": "d2",
+      "charge": 45,
+      "status": "Completed"
+    },
+    {
+      "id": "job-2",
+      "date": "LONDON_TODAY",
+      "customer": {
+        "id": "c2",
+        "name": "Citrus Press"
+      },
+      "address": "26 Sample Road, Camden",
+      "postcode": "NW1 8AB",
+      "type": "Delivery",
+      "quantity": 2,
+      "load": "Pallets",
+      "driverId": "d1",
+      "charge": 140,
+      "status": "Completed"
+    },
+    {
+      "id": "job-3",
+      "date": "LONDON_TODAY",
+      "customer": {
+        "id": "c3",
+        "name": "Foundry Brewing"
+      },
+      "address": "19 Fiction Avenue, Islington",
+      "postcode": "N1 2AB",
+      "type": "Delivery",
+      "quantity": 18,
+      "load": "Cases",
+      "driverId": "",
+      "charge": 65,
+      "status": "Assigned"
+    },
+    {
+      "id": "job-4",
+      "date": "LONDON_TODAY",
+      "customer": {
+        "id": "c4",
+        "name": "Meadow Brewery"
+      },
+      "address": "3 Example Yard, Bermondsey",
+      "postcode": "SE1 3AB",
+      "type": "Collection",
+      "quantity": 16,
+      "load": "Kegs",
+      "driverId": "d3",
+      "charge": 60,
+      "status": "Pending"
+    },
+    {
+      "id": "job-5",
+      "date": "LONDON_TODAY",
+      "customer": {
+        "id": "c5",
+        "name": "Alder Brewery"
+      },
+      "address": "42 Demo Road, Battersea",
+      "postcode": "SW11 2AB",
+      "type": "Delivery",
+      "quantity": 30,
+      "load": "Cases",
+      "driverId": "d4",
+      "charge": 95,
+      "status": "Completed"
+    },
+    {
+      "id": "job-6",
+      "date": "LONDON_TODAY",
+      "customer": {
+        "id": "c6",
+        "name": "Canal Works"
+      },
+      "address": "9 Sample Mews, Hackney",
+      "postcode": "E8 2AB",
+      "type": "Collection",
+      "quantity": 1,
+      "load": "Pallets",
+      "driverId": "d3",
+      "charge": 55,
+      "status": "Completed"
+    },
+    {
+      "id": "job-7",
+      "date": "LONDON_TODAY",
+      "customer": {
+        "id": "c7",
+        "name": "Citrus Press"
+      },
+      "address": "17 Fiction Street, Paddington",
+      "postcode": "W2 1AB",
+      "type": "Delivery",
+      "quantity": 20,
+      "load": "Cases",
+      "driverId": "",
+      "charge": 75,
+      "status": "Cancelled",
+      "cancellation": {
+        "at": "SEED_TIME",
+        "reason": "Destination requested a different date.",
+        "previousStatus": "Assigned",
+        "previousDriverId": "d2",
+        "previousRouteIds": [
+          "demo-east-west"
+        ]
+      }
+    },
+    {
+      "id": "job-8",
+      "date": "LONDON_TODAY",
+      "customer": {
+        "id": "c8",
+        "name": "Foundry Brewing"
+      },
+      "address": "6 Example Row, Holborn",
+      "postcode": "WC1V 6AB",
+      "type": "Delivery",
+      "quantity": 10,
+      "load": "Kegs",
+      "driverId": "d2",
+      "charge": 70,
+      "status": "Pending"
+    },
+    {
+      "id": "job-9",
+      "date": "LONDON_TODAY",
+      "customer": {
+        "id": "c9",
+        "name": "Meadow Brewery"
+      },
+      "address": "11 Demo Lane, Greenwich",
+      "postcode": "SE10 9AB",
+      "type": "Collection",
+      "quantity": 8,
+      "load": "Kegs",
+      "driverId": "",
+      "charge": 40,
+      "status": "Pending"
+    },
+    {
+      "id": "job-10",
+      "date": "LONDON_TODAY",
+      "customer": {
+        "id": "c10",
+        "name": "Alder Brewery"
+      },
+      "address": "5 Sample Walk, Clapham",
+      "postcode": "SW4 0AB",
+      "type": "Delivery",
+      "quantity": 12,
+      "load": "Cases",
+      "driverId": "d4",
+      "charge": 55,
+      "status": "Completed"
+    },
+    {
+      "id": "job-11",
+      "date": "LONDON_TODAY",
+      "customer": {
+        "id": "c11",
+        "name": "Canal Works"
+      },
+      "address": "21 Fiction Row, City",
+      "postcode": "EC1A 1AB",
+      "type": "Collection",
+      "quantity": 6,
+      "load": "Kegs",
+      "driverId": "",
+      "charge": 35,
+      "status": "Cancelled"
+    }
+  ],
+  "routes": [
+    {
+      "id": "demo-east-west",
+      "date": "LONDON_TODAY",
+      "name": "East & West dispatch",
+      "driverId": "d2",
+      "stops": [
+        {
+          "id": "stop-demo-east-west-request-job-demo-lantern",
+          "jobId": "request-job-demo-lantern"
+        },
+        {
+          "id": "stop-demo-east-west-job-0",
+          "jobId": "job-0"
+        },
+        {
+          "id": "stop-demo-east-west-request-job-demo-canal",
+          "jobId": "request-job-demo-canal"
+        },
+        {
+          "id": "stop-demo-east-west-job-3",
+          "jobId": "job-3"
+        },
+        {
+          "id": "stop-demo-east-west-demo-harbour",
+          "jobId": "demo-harbour"
+        }
+      ],
+      "status": "Draft",
+      "color": "hsl(40 65% 63%)",
+      "changedSinceDispatch": false
+    }
+  ],
+  "offRoute": [],
+  "message": "Job cancelled. History retained; active route and driver assignments removed.",
+  "requests": [
+    {
+      "id": "demo-canal",
+      "brewery": {
+        "id": "alder",
+        "name": "Alder Brewery"
+      },
+      "type": "Collection",
+      "destinationName": "Canal Taproom",
+      "address": "8 Demo Mews, Paddington",
+      "postcode": "W2 1AB",
+      "date": "LONDON_TODAY",
+      "items": [],
+      "collectionDescription": "8 empty 30L kegs beside the rear service entrance.",
+      "status": "Accepted",
+      "history": [
+        {
+          "status": "New",
+          "at": "SEED_TIME",
+          "actor": "Brewery",
+          "note": "Demo request submitted for review."
+        },
+        {
+          "status": "Accepted",
+          "at": "SEED_TIME",
+          "actor": "Operations"
+        }
+      ],
+      "acceptedJobId": "request-job-demo-canal"
+    },
+    {
+      "id": "demo-lantern",
+      "brewery": {
+        "id": "alder",
+        "name": "Alder Brewery"
+      },
+      "type": "Delivery",
+      "destinationName": "The Lantern House",
+      "address": "12 Example Lane, Shoreditch",
+      "postcode": "E1 6AN",
+      "date": "LONDON_TODAY",
+      "items": [
+        {
+          "id": "amber",
+          "productId": "alder-amber",
+          "description": "Amber Ale",
+          "quantity": 6,
+          "unit": "cases",
+          "packaging": {
+            "format": "Cans",
+            "size": "24 × 330ml",
+            "verification": "Unverified"
+          },
+          "optionId": "amber-case",
+          "packagingLabel": "Cases of 24 cans"
+        },
+        {
+          "id": "pale",
+          "productId": "alder-pale-packaged",
+          "description": "Pale Ale",
+          "quantity": 4,
+          "unit": "kegs",
+          "packaging": {
+            "format": "Keg",
+            "verification": "Unverified"
+          },
+          "optionId": "alder-pale-keg",
+          "packagingLabel": "kegs · Keg · size unspecified (unverified)"
+        }
+      ],
+      "notes": "Use the side entrance. Ask for the duty manager after 10 AM.",
+      "status": "Accepted",
+      "history": [
+        {
+          "status": "New",
+          "at": "SEED_TIME",
+          "actor": "Brewery",
+          "note": "Demo request submitted for review."
+        },
+        {
+          "status": "Accepted",
+          "at": "SEED_TIME",
+          "actor": "Operations"
+        }
+      ],
+      "acceptedJobId": "request-job-demo-lantern"
+    }
+  ],
+  "breweryProducts": [
+    {
+      "id": "alder-pale-packaged",
+      "customerId": "alder",
+      "name": "Pale Ale",
+      "category": "Beer",
+      "options": [
+        {
+          "id": "alder-pale-packaged",
+          "unit": "cases",
+          "label": "cases · Packaged · size unspecified",
+          "packaging": {
+            "format": "Packaged",
+            "verification": "Unspecified"
+          }
+        },
+        {
+          "id": "alder-pale-keg",
+          "unit": "kegs",
+          "label": "kegs · Keg · size unspecified (unverified)",
+          "packaging": {
+            "format": "Keg",
+            "verification": "Unverified"
+          }
+        }
+      ]
+    },
+    {
+      "id": "canal-easy-packaged",
+      "customerId": "canal",
+      "name": "Canal Session IPA",
+      "category": "Beer",
+      "options": [
+        {
+          "id": "canal-easy-packaged",
+          "unit": "cases",
+          "label": "cases · Cans · 440ml (unverified)",
+          "packaging": {
+            "format": "Cans",
+            "size": "440ml",
+            "verification": "Unverified"
+          }
+        },
+        {
+          "id": "canal-easy-keg",
+          "unit": "kegs",
+          "label": "kegs · Keg · 30L (unverified)",
+          "packaging": {
+            "format": "Keg",
+            "verification": "Unverified",
+            "size": "30L"
+          }
+        }
+      ]
+    },
+    {
+      "id": "foundry-disco-packaged",
+      "customerId": "foundry",
+      "name": "Foundry Pils",
+      "category": "Beer",
+      "options": [
+        {
+          "id": "foundry-disco-packaged",
+          "unit": "cases",
+          "label": "cases · Packaged · size unspecified",
+          "packaging": {
+            "format": "Packaged",
+            "verification": "Unspecified"
+          }
+        },
+        {
+          "id": "foundry-disco-keg",
+          "unit": "kegs",
+          "label": "kegs · Keg · 30L (unverified)",
+          "packaging": {
+            "format": "Keg",
+            "verification": "Unverified",
+            "size": "30L"
+          }
+        }
+      ]
+    },
+    {
+      "id": "meadow-reliance-packaged",
+      "customerId": "meadow",
+      "name": "Meadow Pale Ale",
+      "category": "Beer",
+      "options": [
+        {
+          "id": "meadow-reliance-packaged",
+          "unit": "cases",
+          "label": "cases · Cans · 330ml (unverified)",
+          "packaging": {
+            "format": "Cans",
+            "size": "330ml",
+            "verification": "Unverified"
+          }
+        },
+        {
+          "id": "meadow-reliance-keg",
+          "unit": "kegs",
+          "label": "kegs · Keg · 30L (unverified)",
+          "packaging": {
+            "format": "Keg",
+            "verification": "Unverified",
+            "size": "30L"
+          }
+        }
+      ]
+    },
+    {
+      "id": "citrus-lemonade",
+      "customerId": "citrus",
+      "name": "Lemonade",
+      "category": "Soft drink",
+      "options": [
+        {
+          "id": "citrus-lemonade",
+          "unit": "cases",
+          "label": "cases · Bottles · 275ml (unverified)",
+          "packaging": {
+            "format": "Bottles",
+            "size": "275ml",
+            "verification": "Unverified"
+          }
+        }
+      ]
+    },
+    {
+      "id": "citrus-citrus",
+      "customerId": "citrus",
+      "name": "Citrus Crush",
+      "category": "Soft drink",
+      "options": [
+        {
+          "id": "citrus-citrus",
+          "unit": "cases",
+          "label": "cases · Bottles · 275ml (unverified)",
+          "packaging": {
+            "format": "Bottles",
+            "size": "275ml",
+            "verification": "Unverified"
+          }
+        }
+      ]
+    },
+    {
+      "id": "alder-amber",
+      "customerId": "alder",
+      "name": "Amber Ale",
+      "category": "Beer",
+      "options": [
+        {
+          "id": "amber-case",
+          "label": "Cases of 24 cans",
+          "unit": "cases",
+          "packaging": {
+            "format": "Cans",
+            "size": "24 × 330ml",
+            "verification": "Unverified"
+          }
+        }
+      ]
+    }
+  ],
+  "breweries": [
+    {
+      "id": "alder",
+      "name": "Alder Brewery"
+    },
+    {
+      "id": "canal",
+      "name": "Canal Works"
+    },
+    {
+      "id": "citrus",
+      "name": "Citrus Press"
+    },
+    {
+      "id": "foundry",
+      "name": "Foundry Brewing"
+    },
+    {
+      "id": "meadow",
+      "name": "Meadow Brewery"
+    }
+  ],
+  "customerAliases": [
+    {
+      "id": "c0",
+      "breweryId": "alder"
+    },
+    {
+      "id": "c1",
+      "breweryId": "canal"
+    },
+    {
+      "id": "c2",
+      "breweryId": "citrus"
+    },
+    {
+      "id": "c3",
+      "breweryId": "foundry"
+    },
+    {
+      "id": "c4",
+      "breweryId": "meadow"
+    },
+    {
+      "id": "c5",
+      "breweryId": "alder"
+    },
+    {
+      "id": "c6",
+      "breweryId": "canal"
+    },
+    {
+      "id": "c7",
+      "breweryId": "citrus"
+    },
+    {
+      "id": "c8",
+      "breweryId": "foundry"
+    },
+    {
+      "id": "c9",
+      "breweryId": "meadow"
+    },
+    {
+      "id": "c10",
+      "breweryId": "alder"
+    },
+    {
+      "id": "c11",
+      "breweryId": "canal"
+    }
+  ],
+  "drivers": [
+    {
+      "id": "d1",
+      "name": "Alex Morgan",
+      "area": "North & North West",
+      "active": true
+    },
+    {
+      "id": "d2",
+      "name": "Jamie Clarke",
+      "area": "West & Central",
+      "active": true
+    },
+    {
+      "id": "d3",
+      "name": "Sam Bennett",
+      "area": "East & South East",
+      "active": true
+    },
+    {
+      "id": "d4",
+      "name": "Taylor Reed",
+      "area": "South West",
+      "active": true
+    }
+  ]
+}

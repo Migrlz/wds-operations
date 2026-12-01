@@ -1,6 +1,6 @@
 # Local development
 
-Run commands from the repository root. Required versions: Node.js 24, Go 1.27.1 (see backend/go.mod), PostgreSQL 18. Do not use a PostgreSQL administrator account for the application.
+Run commands from the repository root. Required versions: Node.js 24, Go 1.27.4 (see backend/go.mod), PostgreSQL 18. Do not use a PostgreSQL administrator account for the application.
 
 ## Database setup
 

@@ -6,6 +6,8 @@ Date: 1 December 2026. Scope: sanitized WDS Operations portfolio prototype, not 
 
 The release currently passes ESLint, TypeScript, **161 frontend tests in 20 files**, production build, **8 top-level Go tests including PostgreSQL integration**, and Go vet. No required tests were disabled. npm audit reports **zero known vulnerabilities** after compatible lockfile updates. The previous cross-spawn critical and minimatch-related development dependency findings were remediated.
 
+The release minimum was raised from Go 1.27.1 to Go 1.27.4 after govulncheck identified standard-library advisories in the older installed toolchain. The patched toolchain is used by local commands and CI; scan results are recorded below.
+
 The original interaction tests remain as explicit reducer fixtures; separate hook tests exercise real API-client acknowledgement/failure, focus polling and London dates. New regressions cover numeric charge validation and integer-pence aggregation. These unit/interaction checks are not misrepresented as browser end-to-end coverage.
 
 Go integration tests use only wds_operations_test, enforce database identity and create isolated schemas. They cover concurrent acceptance (one job), request resubmission/history, entity-version conflicts, catalogue snapshots, replay IDs, HTTP origin/ETag controls, competing assignments (one owner), route save/edit, cancellation/reopening, off-route work, nullable/zero charges, migrations and non-replacing seed. Tests fail when database access is unavailable; no -short skip was used.
@@ -44,3 +46,7 @@ See the final clean-checkout result below. CI is configured to run frontend depe
 ## Limits
 
 Unauthenticated local prototype only. No driver messages, automatic road routing, live tracking, payments/payroll, warehouse inventory, invoicing, backup automation or public application hosting. Full snapshots and a global write lock are not performance claims. The separated MapLibre vendor chunk remains over the build advisory threshold; this is not suppressed or treated as a failed build. Polling is eventual; network ambiguity requires reviewing latest records before retry. Production use requires server-side accounts, authorization, backups and security hardening.
+
+## Clean-checkout result
+
+A clean local Git clone with no node_modules, dist, .env, private assets or personal configuration installed dependencies with npm ci and Go module download, applied migrations to a fresh isolated schema, seeded twice without duplicate records, and passed lint, typecheck, all 161 frontend tests, build, all Go/PostgreSQL tests and vet. Direct SQL verified two accepted sample requests, 15 jobs, one route, five ordered stops and five active assignments after repeated seeding. The setup helper was also rerun non-destructively against the existing ordinary role/databases. Fresh administrator role/database creation was not repeated locally; CI supplies a newly created disposable PostgreSQL service database.

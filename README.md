@@ -36,7 +36,7 @@ This prototype keeps that workflow in one shared workspace: **brewery request â†
 |---|---|
 | Frontend | React 19, TypeScript 5.7, Vite 6, Lucide |
 | Geography | MapLibre GL JS 6, Turf, OpenFreeMap dark style, community postcode polygons |
-| Backend | Go 1.27.1, net/http, database/sql, pgx 5 |
+| Backend | Go 1.27.4, net/http, database/sql, pgx 5 |
 | Database | PostgreSQL 18 |
 | Checks | ESLint, TypeScript, Vitest 5, Testing Library, Go tests/vet, PostgreSQL integration, GitHub Actions |
 
@@ -59,7 +59,7 @@ PostgreSQL normalizes requests/lines/history, products/packaging, jobs/lines, ro
 
 ## Run locally
 
-Requires **Node.js 24**, **Go 1.27.1 or compatible newer Go**, **PostgreSQL 18**, and Git. Windows, macOS and Linux are supported by the source; release verification was performed on Windows, with Linux checks in CI when reported green.
+Requires **Node.js 24**, **Go 1.27.4 or compatible newer Go**, **PostgreSQL 18**, and Git. Windows, macOS and Linux are supported by the source; release verification was performed on Windows, with Linux checks in CI when reported green.
 
 ```sh
 git clone https://github.com/Migrlz/wds-operations.git

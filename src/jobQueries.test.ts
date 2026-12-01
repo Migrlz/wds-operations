@@ -42,8 +42,10 @@ describe("postcode normalization", () => {
 describe("date and filter scope", () => {
   const today = "2026-10-21";
   const jobs = initialJobs.map((j) => ({ ...j, date: today }));
-  it("uses local calendar components", () =>
-    expect(localDateKey(new Date(2026, 9, 21, 23, 30))).toBe(today));
+  it("uses London calendar dates independently of the host timezone", () => {
+    expect(localDateKey(new Date("2026-10-21T22:30:00Z"))).toBe(today);
+    expect(localDateKey(new Date("2026-10-21T23:30:00Z"))).toBe("2026-10-22");
+  });
   it("excludes other dates from district counts and charges", () => {
     const mixed = [
       ...jobs,
